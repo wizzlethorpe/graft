@@ -45,11 +45,13 @@ Hooks.on("graftBuilt", (moduleId, { built, skipped, warnings, removed }) => {
 
 ```js
 game.modules.get("graft").api    // buildPacks, hydrate, readGrafts, unbuilt, exportDiff,
-                                 // resolve, recordFileSource, placeFile
+                                 // resolve, recordFileSource, placeFile, importGrafts
 ```
 
 `placeFile(destination, data, type)` writes a file into the data folder, making the folders on the way. It is for an asset handler whose files arrive as data. Foundry's upload rejects a generic content type, so when `type` is missing or `application/octet-stream` the destination's extension decides. `recordFileSource(document, path)` tells graft that a world document was made from the `.json` file at `path`, so **Copy graft** on it writes that path as the source and only the changes as the patch. It is for a module that imports such a document itself; a document graft builds is recorded already.
 
 `resolve(uuid)` returns a document's plain data, or null. It reads every form graft writes, including an entry inside an assembled Adventure.
+
+`importGrafts(parsed, { redownload, confirmOverwrite })` builds a parsed grafts file into the world, which is what **Import grafts** does with the pasted text. It returns `{ built, skipped, warnings, removed }`. `redownload(already, total)` is asked once when listed files are already on disk, and fetches everything if it returns true. `confirmOverwrite(existing)` is asked once when entries land on documents no import wrote, and they are refused unless it returns true.
 
 `readGrafts(moduleId)` returns `{ entries, assets }`: the module's declared entries and the `assets` block a build of them would place. `unbuilt(moduleId)` returns `{ missing, assets }`, the entries not in the packs and the same block.

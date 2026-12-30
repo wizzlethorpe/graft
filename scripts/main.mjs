@@ -4,6 +4,7 @@ import { stampOrigin } from "./origin.mjs";
 import { hydrate, exportDiff, recordFileSource, resolveData } from "./hydrate.mjs";
 import { readGrafts, unbuilt } from "./modules.mjs";
 import { placeFile } from "./assets.mjs";
+import { importGrafts } from "./import.mjs";
 import {
   registerSettings, promptForUnbuilt, addPackControl, copyOne,
   buildAndReport, addCopyGraftContext, addCopyFolderGrafts, addImportControl, CONTEXT_TYPES,
@@ -14,7 +15,7 @@ const MODULE_ID = "graft";
 Hooks.once("init", () => {
   registerSettings();
   game.modules.get(MODULE_ID).api = {
-    hydrate, exportDiff, recordFileSource, placeFile, resolve: resolveData, readGrafts, unbuilt, buildPacks: buildAndReport,
+    hydrate, exportDiff, recordFileSource, placeFile, resolve: resolveData, readGrafts, unbuilt, buildPacks: buildAndReport, importGrafts,
   };
 });
 
